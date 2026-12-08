@@ -217,7 +217,9 @@ class SemanticFilter:
 
         if stats is not None:
             stats.accepted += 1
-        return FilterDecision(accepted=True, cleaned_text=cleaned, reason=None, redactions=redactions)
+        return FilterDecision(
+            accepted=True, cleaned_text=cleaned, reason=None, redactions=redactions
+        )
 
 
 class StyleEnforcer:

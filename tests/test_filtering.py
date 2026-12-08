@@ -65,7 +65,10 @@ def test_semantic_filter_word_boundary_accuracy_and_pii_redaction() -> None:
 
 def test_style_enforcer_and_trigger_stripping() -> None:
     enforcer = StyleEnforcer(PersonaPolicy(enforce_lowercase=True))
-    assert enforcer.strip_trigger_prefix("@twin: Check benchmark status") == "Check benchmark status"
+    assert (
+        enforcer.strip_trigger_prefix("@twin: Check benchmark status")
+        == "Check benchmark status"
+    )
     assert enforcer.strip_trigger_prefix("@ASSISTANT summarize logs") == "summarize logs"
     assert enforcer.normalize_output('  "ALL Tests Passed!"  ') == "all tests passed!"
 

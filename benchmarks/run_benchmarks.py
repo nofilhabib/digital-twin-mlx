@@ -115,9 +115,15 @@ def run_benchmark(num_pairs: int, wal_writes: int) -> None:
         print("### Stage 1 & 2: Synthetic DB Generation & Full Streaming ETL + Filtering\n")
         print("| Metric | Measured Value |")
         print("| :--- | ---: |")
-        print(f"| Synthetic SQLite Rows Generated | {db_stats.total_messages:,} rows ({t_gen:.3f} s, {gen_rows_per_sec:,.0f} rows/s) |")
+        print(
+            f"| Synthetic SQLite Rows Generated | {db_stats.total_messages:,} rows "
+            f"({t_gen:.3f} s, {gen_rows_per_sec:,.0f} rows/s) |"
+        )
         print(f"| Target Handle Rows Scanned | {etl_report.raw_rows_scanned:,} rows |")
-        print(f"| Normalized Interaction Pairs Exported | {etl_report.total_pairs:,} pairs (train={etl_report.train_pairs:,}, valid={etl_report.valid_pairs:,}) |")
+        print(
+            f"| Normalized Interaction Pairs Exported | {etl_report.total_pairs:,} pairs "
+            f"(train={etl_report.train_pairs:,}, valid={etl_report.valid_pairs:,}) |"
+        )
         print(f"| End-to-End ETL + Filter + JSONL Time | {t_etl:.3f} s |")
         print(f"| ETL Scan Throughput | {etl_rows_per_sec:,.0f} rows/s |")
         print(f"| Normalized Pair Throughput | {etl_pairs_per_sec:,.0f} pairs/s |")
@@ -129,10 +135,17 @@ def run_benchmark(num_pairs: int, wal_writes: int) -> None:
         print("\n### Stage 3: Concurrent SQLite WAL Non-Blocking Polling Under Write Load\n")
         print("| Metric | Measured Value |")
         print("| :--- | ---: |")
-        print(f"| Concurrent Writer Transactions | {wal_writes:,} commits in {t_wal:.3f} s ({wal_writes / max(t_wal, 1e-9):,.0f} writes/s) |")
+        writes_per_sec = wal_writes / max(t_wal, 1e-9)
+        print(
+            f"| Concurrent Writer Transactions | {wal_writes:,} commits in "
+            f"{t_wal:.3f} s ({writes_per_sec:,.0f} writes/s) |"
+        )
         print(f"| Read-Only Poll Iterations | {len(poll_latencies_ms):,} polls |")
         print(f"| Poll Latency (Mean / p50) | {mean_poll_ms:.3f} ms / {p50_ms:.3f} ms |")
-        print(f"| Poll Latency (p95 / p99 / Max) | {p95_ms:.3f} ms / {p99_ms:.3f} ms / {max_poll_ms:.3f} ms |")
+        print(
+            "| Poll Latency (p95 / p99 / Max) | "
+            f"{p95_ms:.3f} ms / {p99_ms:.3f} ms / {max_poll_ms:.3f} ms |"
+        )
         print(f"| SQLite Lock Errors | {lock_errors} |")
         print(f"| Event Capture Integrity | {observed_count}/{wal_writes} ({capture_pct:.1f}%) |")
 

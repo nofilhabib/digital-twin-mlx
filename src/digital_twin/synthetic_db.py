@@ -181,14 +181,12 @@ def generate_synthetic_chat_db(
 
         conn.executescript(SCHEMA_SQL)
 
-        conn.execute(
-            "INSERT INTO handle(ROWID, id, country, service, uncanonicalized_id) VALUES (1, ?, 'us', 'iMessage', ?)",
-            (target_handle, target_handle),
+        insert_handle_sql = (
+            "INSERT INTO handle(ROWID, id, country, service, uncanonicalized_id) "
+            "VALUES (?, ?, 'us', 'iMessage', ?)"
         )
-        conn.execute(
-            "INSERT INTO handle(ROWID, id, country, service, uncanonicalized_id) VALUES (2, ?, 'us', 'iMessage', ?)",
-            (secondary_handle, secondary_handle),
-        )
+        conn.execute(insert_handle_sql, (1, target_handle, target_handle))
+        conn.execute(insert_handle_sql, (2, secondary_handle, secondary_handle))
         conn.execute(
             "INSERT INTO chat(ROWID, guid, chat_identifier) VALUES (1, ?, ?)",
             (f"iMessage;-;{target_handle}", target_handle),
@@ -261,7 +259,7 @@ def generate_synthetic_chat_db(
                 rowid += 1
                 tapback_count += 1
 
-            # Outgoing reply (mix of clean persona replies and intentionally rejected semantic noise)
+            # Outgoing reply (mix of clean persona replies and rejected semantic noise)
             current_unix += rng.randint(4, 30)
             out_ts = unix_to_apple_ns(current_unix)
             is_clean = rng.random() < clean_ratio
@@ -291,11 +289,13 @@ def generate_synthetic_chat_db(
             join_rows.append((1, rowid, out_ts))
             rowid += 1
 
-            # Every 12th pair has an immediate follow-up bubble within burst window (tests coalescing)
+            # Every 12th pair includes a follow-up bubble in the burst window (tests coalescing)
             if idx % 12 == 0 and is_clean:
                 current_unix += 3
                 burst_ts = unix_to_apple_ns(current_unix)
-                message_rows.append((rowid, next_guid(), "ping me when ready", None, 1, burst_ts, 1, 0, 0))
+                message_rows.append(
+                    (rowid, next_guid(), "ping me when ready", None, 1, burst_ts, 1, 0, 0)
+                )
                 join_rows.append((1, rowid, burst_ts))
                 rowid += 1
 

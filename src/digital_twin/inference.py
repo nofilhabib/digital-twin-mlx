@@ -134,7 +134,9 @@ class DigitalTwinAgent:
         self.twin_trigger = twin_trigger.lower()
         self.assistant_trigger = assistant_trigger.lower()
 
-    def build_prompt_messages(self, message: PolledMessage) -> tuple[str | None, list[dict[str, str]]]:
+    def build_prompt_messages(
+        self, message: PolledMessage
+    ) -> tuple[str | None, list[dict[str, str]]]:
         lowered = message.content.strip().lower()
         mode: str | None = None
         if lowered.startswith(self.twin_trigger):

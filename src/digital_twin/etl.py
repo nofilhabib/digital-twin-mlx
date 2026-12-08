@@ -7,7 +7,7 @@ import random
 import sqlite3
 from collections.abc import Iterator
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -19,7 +19,7 @@ APPLE_EPOCH_UNIX_OFFSET = 978_307_200
 def apple_timestamp_to_datetime(raw_ts: int) -> datetime:
     """Converts Mac Core Data timestamps (seconds or nanoseconds since 2001-01-01) to UTC."""
     seconds = raw_ts / 1_000_000_000.0 if abs(raw_ts) >= 10_000_000_000 else float(raw_ts)
-    return datetime.fromtimestamp(APPLE_EPOCH_UNIX_OFFSET + seconds, tz=timezone.utc)
+    return datetime.fromtimestamp(APPLE_EPOCH_UNIX_OFFSET + seconds, tz=UTC)
 
 
 @dataclass(frozen=True)
