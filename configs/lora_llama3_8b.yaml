@@ -1,0 +1,21 @@
+# Apple MLX LoRA Fine-Tuning Configuration for Llama 3 8B Instruct (4-bit quantized)
+model: "mlx-community/Meta-Llama-3-8B-Instruct-4bit"
+data_dir: "data"
+adapter_path: "adapters/llama3-persona-lora"
+train: true
+fine_tune_type: "lora"
+iters: 3000
+batch_size: 4
+learning_rate: 1.0e-5
+num_layers: 16
+lora_parameters:
+  rank: 16
+  alpha: 32.0
+  dropout: 0.05
+  scale: 2.0
+max_seq_length: 512
+steps_per_report: 50
+steps_per_eval: 200
+save_every: 500
+grad_checkpoint: true
+seed: 42

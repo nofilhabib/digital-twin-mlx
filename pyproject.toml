@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "digital-twin-mlx"
+version = "0.2.0"
+description = "High-throughput SQLite WAL ETL, semantic filtering, and Apple MLX LoRA fine-tuning pipeline"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0.1",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+mlx = [
+    "mlx>=0.18.0",
+    "mlx-lm>=0.19.0",
+]
+dev = [
+    "pytest>=8.0.0",
+    "mypy>=1.10.0",
+    "types-PyYAML>=6.0.12",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+digital-twin = "digital_twin.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_configs = true
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["yaml", "mlx_lm", "mlx_lm.*"]
+ignore_missing_imports = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "benchmarks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]

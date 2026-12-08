@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.env
+
+# macOS
+.DS_Store
+.AppleDouble
+
+# Data & Databases (privacy safeguard)
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.txt
+*.jsonl
+*.csv
+data/
+benchmarks/*.json
+
+# Model Weights & Adapters
+models/
+adapters/
+*.gguf
+*.npz
+*.safetensors
+*.rtf
